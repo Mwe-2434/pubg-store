@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>ERROR STORE - PUBG UC</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#0a0f1c;
+color:white;
+margin:0;
+text-align:center;
+}
+
+header{
+background:#000;
+padding:20px;
+font-size:32px;
+color:#facc15;
+font-weight:bold;
+}
+
+.player-box{
+margin-top:20px;
+}
+
+.player-box input{
+padding:12px;
+width:260px;
+border-radius:8px;
+border:none;
+font-size:16px;
+}
+
+.player-name{
+margin-top:10px;
+color:#10b981;
+font-weight:bold;
+font-size:18px;
+}
+
+.uc-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:20px;
+padding:30px;
+}
+
+.card{
+background:#111827;
+padding:20px;
+border-radius:12px;
+}
+
+.card h3{
+color:#facc15;
+}
+
+.card button{
+margin-top:10px;
+padding:10px;
+width:100%;
+background:#facc15;
+border:none;
+border-radius:8px;
+cursor:pointer;
+font-weight:bold;
+}
+
+.cart{
+background:#111827;
+padding:20px;
+margin:20px;
+border-radius:12px;
+}
+
+.cart-item{
+display:flex;
+justify-content:space-between;
+margin:8px 0;
+}
+
+.remove{
+background:red;
+border:none;
+color:white;
+padding:4px 8px;
+border-radius:6px;
+cursor:pointer;
+}
+
+.paybtn{
+margin-top:15px;
+padding:12px 25px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+background:#25D366;
+color:white;
+font-size:16px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>ERROR STORE</header>
+
+<h2>شحن PUBG UC</h2>
+
+<div class="player-box">
+
+<p>أدخل Player ID</p>
+
+<input type="text" id="playerid" oninput="getPlayer()" placeholder="Player ID">
+
+<div class="player-name" id="playername"></div>
+
+</div>
+
+<div class="uc-grid">
+
+<div class="card">
+<h3>30 + 2 UC</h3>
+<p>0.44 EUR</p>
+<button onclick="addCart('30 + 2 UC',0.44)">إضافة للسلة</button>
+</div>
+
+<div class="card">
+<h3>60 + 4 UC</h3>
+<p>0.89 EUR</p>
+<button onclick="addCart('60 + 4 UC',0.89)">إضافة للسلة</button>
+</div>
+
+<div class="card">
+<h3>300 + 43 UC</h3>
+<p>4.49 EUR</p>
+<button onclick="addCart('300 + 43 UC',4.49)">إضافة للسلة</button>
+</div>
+
+<div class="card">
+<h3>600 + 96 UC</h3>
+<p>8.99 EUR</p>
+<button onclick="addCart('600 + 96 UC',8.99)">إضافة للسلة</button>
+</div>
+
+<div class="card">
+<h3>1500 + 390 UC</h3>
+<p>22.49 EUR</p>
+<button onclick="addCart('1500 + 390 UC',22.49)">إضافة للسلة</button>
+</div>
+
+<div class="card">
+<h3>3000 + 1030 UC</h3>
+<p>44.99 EUR</p>
+<button onclick="addCart('3000 + 1030 UC',44.99)">إضافة للسلة</button>
+</div>
+
+<div class="card">
+<h3>6000 + 2460 UC</h3>
+<p>89.99 EUR</p>
+<button onclick="addCart('6000 + 2460 UC',89.99)">إضافة للسلة</button>
+</div>
+
+<div class="card">
+<h3>12000 + 4920 UC</h3>
+<p>179.99 EUR</p>
+<button onclick="addCart('12000 + 4920 UC',179.99)">إضافة للسلة</button>
+</div>
+
+<div class="card">
+<h3>18000 + 7380 UC</h3>
+<p>269.99 EUR</p>
+<button onclick="addCart('18000 + 7380 UC',269.99)">إضافة للسلة</button>
+</div>
+
+<div class="card">
+<h3>24000 + 9840 UC</h3>
+<p>359.99 EUR</p>
+<button onclick="addCart('24000 + 9840 UC',359.99)">إضافة للسلة</button>
+</div>
+
+<div class="card">
+<h3>30000 + 12300 UC</h3>
+<p>449.99 EUR</p>
+<button onclick="addCart('30000 + 12300 UC',449.99)">إضافة للسلة</button>
+</div>
+
+<div class="card">
+<h3>36000 + 14760 UC</h3>
+<p>539.99 EUR</p>
+<button onclick="addCart('36000 + 14760 UC',539.99)">إضافة للسلة</button>
+</div>
+
+<div class="card">
+<h3>60000 + 24600 UC</h3>
+<p>899.99 EUR</p>
+<button onclick="addCart('60000 + 24600 UC',899.99)">إضافة للسلة</button>
+</div>
+
+</div>
+
+<div class="cart">
+
+<h3>🛒 سلة المشتريات</h3>
+
+<div id="cartitems"></div>
+
+<h3 id="total">المجموع: 0 EUR</h3>
+
+<p>التحويل إلى الرقم:</p>
+
+<h2>0910723523</h2>
+
+<a id="whatsappBtn" target="_blank">
+<button class="paybtn">إرسال الطلب عبر WhatsApp</button>
+</a>
+
+</div>
+
+<script>
+
+let cart=[];
+let total=0;
+
+function getPlayer(){
+
+let id=document.getElementById("playerid").value;
+
+if(id.length>5){
+
+let name="Player_"+id.slice(-4);
+
+document.getElementById("playername").innerText="اسم اللاعب: "+name;
+
+}else{
+
+document.getElementById("playername").innerText="";
+
+}
+
+}
+
+function addCart(name,price){
+
+cart.push({name,price});
+
+total+=price;
+
+renderCart();
+
+}
+
+function removeItem(index){
+
+total-=cart[index].price;
+
+cart.splice(index,1);
+
+renderCart();
+
+}
+
+function renderCart(){
+
+let html="";
+
+cart.forEach((item,i)=>{
+
+html+=`
+<div class="cart-item">
+<span>${item.name} - ${item.price} EUR</span>
+<button class="remove" onclick="removeItem(${i})">X</button>
+</div>
+`;
+
+});
+
+document.getElementById("cartitems").innerHTML=html;
+
+document.getElementById("total").innerText="المجموع: "+total.toFixed(2)+" EUR";
+
+createWhats();
+
+}
+
+function createWhats(){
+
+let id=document.getElementById("playerid").value;
+
+let message="طلب شحن PUBG UC%0A";
+
+message+="Player ID: "+id+"%0A";
+
+message+="الطلبات:%0A";
+
+cart.forEach(item=>{
+message+=item.name+"%0A";
+});
+
+message+="المجموع: "+total.toFixed(2)+" EUR";
+
+let link="https://wa.me/35679999556?text="+message;
+
+document.getElementById("whatsappBtn").href=link;
+
+}
+
+</script>
+
+</body>
+</html>
+:::
+
+
+
+
+	
